@@ -1568,7 +1568,7 @@ var enemySeq=0;
 function spawnEnemy(type,px,pz){
   var def=ENEMY_TYPES[type];
   var mins=G.time/60;
-  var hpMul=1+mins*0.75+mins*mins*0.09;
+  var hpMul=(1.25+mins*1.05+mins*mins*0.12)*(mins>=30?10:1);
   var mesh=buildEnemy(type);
   mesh.scale.setScalar(def.scale);
   var pos=new THREE.Vector3(px,0,pz);
@@ -1577,7 +1577,7 @@ function spawnEnemy(type,px,pz){
   G.enemies.push({
     id:++enemySeq,type:type,mesh:mesh,pos:pos,hp:def.hp*hpMul,maxHp:def.hp*hpMul,
     speed:def.speed*rand(0.88,1.12)*(1+Math.min(0.35,mins*0.03)),
-    dmg:def.dmg*(1+mins*0.28),r:def.r*def.scale,vr:def.r*def.scale*0.75,xp:def.xp,
+    dmg:def.dmg*1.2*(1+mins*0.42),r:def.r*def.scale,vr:def.r*def.scale*0.75,xp:def.xp,
     kx:0,kz:0,flash:0,hitCd:0,phase:rand(0,6.28),bookCd:0,garlicCd:0
   });
 }
@@ -1598,8 +1598,8 @@ function pickType(){
 }
 function updateSpawning(dt){
   G.spawnT-=dt;
-  var interval=Math.max(0.38,1.0-G.time*0.003);
-  var cap=Math.min(80,30+G.time*0.16);
+  var interval=Math.max(0.3,0.8-G.time*0.003);
+  var cap=Math.min(100,38+G.time*0.2);
   if(G.spawnT<=0&&G.enemies.length<cap){
     G.spawnT=interval;
     var n=1+((G.time/90)|0);
